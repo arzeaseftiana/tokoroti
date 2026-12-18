@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan | Toko Roti Hangat</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">Toko Roti Hangat</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list"><li><a href="index.html">Beranda</a></li><li><a href="produk.html">Produk</a></li><li><a href="pesan.html" aria-current="page">Pesan</a></li></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <div class="container">
+      <h1>Pesan Roti</h1>
+      <p>Isi formulir berikut. Kami akan menghubungi Anda untuk konfirmasi pesanan.</p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Data Pemesan</legend>
+          <label for="nama">Nama lengkap</label>
+          <input type="text" id="nama" name="nama" placeholder="Contoh: Siti Aminah" required>
+
+          <label for="telepon">Nomor telepon</label>
+          <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890" required>
+          <p class="bantuan">Dipakai untuk konfirmasi pesanan.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detail Pesanan</legend>
+          <label for="roti">Pilih roti</label>
+          <select id="roti" name="roti" required>
+            <option value="">-- Pilih roti --</option>
+            <option value="Roti Tawar">Roti Tawar</option><option value="Roti Cokelat">Roti Cokelat</option><option value="Roti Keju">Roti Keju</option><option value="Croissant">Croissant</option><option value="Donat Gula">Donat Gula</option><option value="Roti Gandum">Roti Gandum</option>
+          </select>
+
+          <label for="jumlah">Jumlah</label>
+          <input type="number" id="jumlah" name="jumlah" min="1" max="50" value="1" required>
+
+          <label for="tanggal">Tanggal ambil</label>
+          <input type="date" id="tanggal" name="tanggal" required>
+
+          <label for="catatan">Catatan (opsional)</label>
+          <textarea id="catatan" name="catatan" placeholder="Contoh: tanpa kacang"></textarea>
+        </fieldset>
+
+        <button class="btn" type="submit">Kirim Pesanan</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Toko Roti Hangat. Buka setiap hari pukul 06.00-20.00.</p>
+    </div>
+  </footer>
+</body>
+</html>

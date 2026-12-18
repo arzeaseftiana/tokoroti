@@ -1,0 +1,17 @@
+HASIL CEK KONTRAS WARNA (standar WCAG AA: teks normal minimal 4.5:1, komponen UI minimal 3:1)
+Masukkan pasangan warna ini di https://webaim.org/resources/contrastchecker/ lalu screenshot hasilnya.
+
+Teks utama di latar krem        Foreground #3B2A20   Background #FFF8EF   12.96:1
+Teks redup di latar krem        Foreground #6B5444   Background #FFF8EF    6.69:1
+Teks putih di tombol            Foreground #FFFFFF   Background #8A4B1F    6.76:1
+Teks putih tombol (hover)       Foreground #FFFFFF   Background #5E3214   10.81:1
+Tautan di latar krem            Foreground #8A4B1F   Background #FFF8EF    6.41:1
+Menu di header                  Foreground #FFF8EF   Background #5E3214   10.26:1
+Menu aktif                      Foreground #3B2A20   Background #F2C98B    8.78:1
+Judul kolom tabel               Foreground #FFFFFF   Background #8A4B1F    6.76:1
+Teks di baris tabel selang-seling Foreground #3B2A20 Background #F6E6D2   11.16:1
+Teks footer                     Foreground #FFF8EF   Background #3B2A20   12.96:1
+Garis kolom isian (UI, min 3:1) Foreground #8C735F   Background #FFFFFF    4.44:1
+Garis fokus (UI, min 3:1)       Foreground #1F5FBF   Background #FFF8EF    5.78:1
+
+Semua pasangan lolos AA.

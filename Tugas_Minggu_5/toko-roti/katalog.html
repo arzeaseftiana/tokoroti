@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog | MOUNZEA SWEET</title>
+  <!-- Mode gelap: dipasang lebih awal agar halaman tidak berkedip -->
+  <script>try{var t=localStorage.getItem('tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <!-- Font judul: Playfair Display (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS v4 (CDN browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    /* Palet warna: krim, cokelat roti, aksen kuning muda, bata untuk peringatan */
+    @theme {
+      --color-krim-50: #FFF8EF;
+      --color-krim-100: #F6E6D2;
+      --color-krim-200: #E8D3B5;
+      --color-aksen: #F2C98B;
+      --color-roti-600: #8A4B1F;
+      --color-roti-800: #5E3214;
+      --color-teks: #3B2A20;
+      --color-redup: #5B4636;
+      --color-garis: #8C735F;
+      --color-garis-terang: #B89F8A;
+      --color-bata: #9B2C2C;
+      --color-gelap-700: #3F2D22;
+      --color-gelap-800: #2D2018;
+      --color-gelap-900: #1F1511;
+      --color-gelap-950: #150E0B;
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    }
+    /* Semua judul besar memakai font display */
+    @layer base {
+      h1, h2 { font-family: var(--font-display); }
+    }
+  </style>
+  <script src="assets/js/tema.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-krim-50 text-base leading-relaxed text-teks antialiased dark:bg-gelap-900 dark:text-krim-100">
+  <a class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-teks" href="#konten">Lewati ke konten</a>
+
+  <header class="border-b-4 border-aksen bg-roti-800 text-krim-50 shadow-md dark:bg-gelap-950">
+    <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <a class="group inline-flex flex-col rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="index.html" aria-label="MOUNZEA SWEET, ke Beranda">
+        <span class="font-display text-2xl font-bold leading-none tracking-[0.22em]">MOUNZEA</span>
+        <span class="mt-1 flex items-center gap-2 text-[0.65rem] font-semibold leading-none tracking-[0.55em] text-aksen" aria-hidden="true"><span class="h-px flex-1 bg-aksen/60"></span>SWEET<span class="h-px flex-1 bg-aksen/60"></span></span>
+      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <nav aria-label="Navigasi utama">
+          <ul class="flex flex-wrap gap-1">
+            <li><a href="index.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none">Beranda</a></li><li><a href="katalog.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none" aria-current="page">Katalog</a></li><li><a href="tentang.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none">Tentang</a></li><li><a href="kontak.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none">Kontak</a></li>
+          </ul>
+        </nav>
+        <button id="tombol-tema" type="button" aria-pressed="false" class="rounded-lg border border-krim-200 px-3 py-2 text-sm transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:hover:bg-gelap-800 motion-reduce:transition-none">Mode gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten" class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 pt-8 md:pt-12">
+      <h1 class="text-3xl font-bold md:text-4xl text-teks dark:text-krim-100">Katalog Produk</h1>
+      <p class="mt-2 text-redup dark:text-krim-200">Pilih roti, kue, dan cookies favoritmu. Klik &ldquo;Lihat Detail&rdquo; untuk informasi lengkap.</p>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Keterangan label">
+        <span class="font-semibold text-teks dark:text-krim-100">Keterangan label:</span>
+        <div class="flex flex-wrap gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-aksen text-teks">Best Seller</span><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-bata text-white">Stok menipis</span></div>
+      </div>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/roti-tawar.jpg" alt="Roti Tawar" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Roti tawar</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Roti Tawar</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp15.000</p>
+            <a href="detail-produk.html?id=roti-tawar" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Roti Tawar</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/roti-cokelat.jpg" alt="Roti Cokelat" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-aksen text-teks">Best Seller</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Roti manis</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Roti Cokelat</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp8.000</p>
+            <a href="detail-produk.html?id=roti-cokelat" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Roti Cokelat</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/roti-keju.jpg" alt="Roti Keju" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Roti manis</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Roti Keju</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp9.000</p>
+            <a href="detail-produk.html?id=roti-keju" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Roti Keju</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/croissant.jpg" alt="Croissant" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-aksen text-teks">Best Seller</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Pastry</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Croissant</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp12.000</p>
+            <a href="detail-produk.html?id=croissant" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Croissant</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/donat-gula.jpg" alt="Donat Gula" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-aksen text-teks">Best Seller</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Roti manis</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Donat Gula</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp6.000</p>
+            <a href="detail-produk.html?id=donat-gula" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Donat Gula</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/roti-sosis-keju.jpg" alt="Roti Sosis Keju" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Roti isi</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Roti Sosis Keju</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp11.000</p>
+            <a href="detail-produk.html?id=roti-sosis-keju" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Roti Sosis Keju</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/bolu-stroberi.jpg" alt="Bolu Gulung Stroberi" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-bata text-white">Stok menipis</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Kue gulung</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Bolu Gulung Stroberi</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp35.000</p>
+            <a href="detail-produk.html?id=bolu-gulung-stroberi" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Bolu Gulung Stroberi</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/bolu-oreo.jpg" alt="Bolu Gulung Oreo" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-bata text-white">Stok menipis</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Kue gulung</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Bolu Gulung Oreo</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp32.000</p>
+            <a href="detail-produk.html?id=bolu-gulung-oreo" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Bolu Gulung Oreo</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/bolu-matcha.jpg" alt="Bolu Gulung Matcha" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-bata text-white">Stok menipis</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Kue gulung</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Bolu Gulung Matcha</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp35.000</p>
+            <a href="detail-produk.html?id=bolu-gulung-matcha" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Bolu Gulung Matcha</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/kue-lapis-matcha.jpg" alt="Kue Lapis Matcha Stroberi" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-bata text-white">Stok menipis</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Kue lapis</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Kue Lapis Matcha Stroberi</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp38.000</p>
+            <a href="detail-produk.html?id=kue-lapis-matcha-stroberi" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Kue Lapis Matcha Stroberi</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/choux-buah.jpg" alt="Choux Cream Buah" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Pastry</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Choux Cream Buah</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp25.000</p>
+            <a href="detail-produk.html?id=choux-cream-buah" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Choux Cream Buah</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/roti-matcha.jpg" alt="Roti Matcha Pilin" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Roti manis</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Roti Matcha Pilin</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp10.000</p>
+            <a href="detail-produk.html?id=roti-matcha-pilin" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Roti Matcha Pilin</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/cookies-choco-chip.jpg" alt="Choco Chip Cookies" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-aksen text-teks">Best Seller</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Cookies</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Choco Chip Cookies</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp25.000</p>
+            <a href="detail-produk.html?id=cookies-choco-chip" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Choco Chip Cookies</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/cookies-red-velvet.jpg" alt="Red Velvet Cookies" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Cookies</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Red Velvet Cookies</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp28.000</p>
+            <a href="detail-produk.html?id=cookies-red-velvet" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Red Velvet Cookies</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/cookies-matcha.jpg" alt="Matcha Cookies" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"><div class="flex flex-col items-start gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span></div></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Cookies</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Matcha Cookies</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp28.000</p>
+            <a href="detail-produk.html?id=cookies-matcha" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Matcha Cookies</span></a>
+          </div>
+        </article>
+        <article class="group relative flex flex-col overflow-hidden rounded-xl border border-krim-200 bg-white shadow-md transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-gelap-700 dark:bg-gelap-800">
+          <div class="relative overflow-hidden">
+            <img src="images/cookies-butter.jpg" alt="Butter Cookies" loading="lazy" class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <div class="absolute left-3 top-3"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-sm text-redup dark:text-krim-200">Cookies</p>
+            <h3 class="mt-1 text-xl font-semibold text-teks dark:text-krim-100">Butter Cookies</h3>
+            <p class="mt-3 text-lg font-bold text-roti-600 dark:text-aksen">Rp30.000</p>
+            <a href="detail-produk.html?id=cookies-butter" class="mt-4 inline-block rounded-lg border-2 border-roti-600 px-4 py-2 text-center font-semibold text-roti-800 transition duration-200 hover:bg-roti-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-krim-200 dark:text-krim-100 dark:hover:bg-krim-200 dark:hover:text-teks motion-reduce:transition-none">Lihat Detail<span class="sr-only"> Butter Cookies</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section aria-labelledby="cta-judul" class="mx-auto mt-16 max-w-5xl px-4">
+      <div class="rounded-2xl bg-aksen p-8 text-center shadow-lg md:p-12 dark:bg-gelap-800 dark:ring-1 dark:ring-aksen">
+        <h2 id="cta-judul" class="text-2xl font-bold text-teks md:text-3xl dark:text-krim-100">Tidak menemukan yang dicari?</h2>
+        <p class="mx-auto mt-3 max-w-xl text-teks dark:text-krim-200">Hubungi kami untuk pesanan khusus atau pertanyaan seputar produk.</p>
+        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a class="inline-block rounded-lg bg-roti-800 px-5 py-3 text-center font-semibold text-white shadow-md transition duration-200 hover:bg-teks hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:bg-krim-200 dark:text-teks dark:hover:bg-krim-100 dark:focus-visible:outline-aksen motion-reduce:transition-none" href="kontak.html">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-16 bg-roti-800 text-krim-50 dark:bg-gelap-950">
+    <div class="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-bold tracking-[0.2em]">MOUNZEA SWEET</p>
+        <p class="mt-2 text-sm text-krim-100">Roti, kue, dan cookies manis yang dipanggang segar setiap pagi.</p>
+      </div>
+      <div>
+        <p class="font-semibold">Navigasi</p>
+        <ul class="mt-2 space-y-1 text-sm"><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="index.html">Beranda</a></li><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="katalog.html">Katalog</a></li><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="tentang.html">Tentang</a></li><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="kontak.html">Kontak</a></li></ul>
+      </div>
+      <div>
+        <p class="font-semibold">Hubungi Kami</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li>Jl. Gatot Subroto, Ketapang, Kalimantan Barat</li>
+          <li>Buka setiap hari 08.00-20.00</li>
+          <li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="https://wa.me/6281234567890">WhatsApp 0812-3456-7890</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-roti-600 px-4 py-4 text-center text-sm text-krim-100">&copy; 2026 MOUNZEA SWEET. Dibuat untuk tugas DPW Minggu 5.</div>
+  </footer>
+</body>
+</html>

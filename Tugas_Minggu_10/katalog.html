@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog | MOUNZEA SWEET</title>
+  <!-- Mode gelap: dipasang lebih awal agar halaman tidak berkedip -->
+  <script>try{var t=localStorage.getItem('tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <!-- Font judul: Playfair Display (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS v4 (CDN browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    /* Palet warna: krim, cokelat roti, aksen kuning muda, bata untuk peringatan */
+    @theme {
+      --color-krim-50: #FFF8EF;
+      --color-krim-100: #F6E6D2;
+      --color-krim-200: #E8D3B5;
+      --color-aksen: #F2C98B;
+      --color-roti-600: #8A4B1F;
+      --color-roti-800: #5E3214;
+      --color-teks: #3B2A20;
+      --color-redup: #5B4636;
+      --color-garis: #8C735F;
+      --color-garis-terang: #B89F8A;
+      --color-bata: #9B2C2C;
+      --color-gelap-700: #3F2D22;
+      --color-gelap-800: #2D2018;
+      --color-gelap-900: #1F1511;
+      --color-gelap-950: #150E0B;
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    }
+    /* Semua judul besar memakai font display */
+    @layer base {
+      h1, h2 { font-family: var(--font-display); }
+    }
+  </style>
+  <noscript><style>#menu-utama{display:flex!important;flex-wrap:wrap;gap:.75rem;align-items:center}[data-menu-tombol]{display:none!important}</style></noscript>
+  <script src="assets/js/tema.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/katalog.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-krim-50 text-base leading-relaxed text-teks antialiased dark:bg-gelap-900 dark:text-krim-100">
+  <a class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-teks" href="#konten">Lewati ke konten</a>
+
+  <header class="border-b-4 border-aksen bg-roti-800 text-krim-50 shadow-md dark:bg-gelap-950">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <a class="group inline-flex flex-col rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="index.html" aria-label="MOUNZEA SWEET, ke Beranda">
+        <span class="font-display text-2xl font-bold leading-none tracking-[0.22em]">MOUNZEA</span>
+        <span class="mt-1 flex items-center gap-2 text-[0.65rem] font-semibold leading-none tracking-[0.55em] text-aksen" aria-hidden="true"><span class="h-px flex-1 bg-aksen/60"></span>SWEET<span class="h-px flex-1 bg-aksen/60"></span></span>
+      </a>
+      <button id="tombol-menu-publik" type="button" data-menu-tombol aria-expanded="false" aria-controls="menu-utama" class="inline-flex items-center gap-2 rounded-lg border border-krim-200 px-3 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:hidden dark:hover:bg-gelap-800 motion-reduce:transition-none">Menu<svg data-ikon class="h-4 w-4 transition-transform duration-200 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
+      <div id="menu-utama" class="hidden w-full space-y-3 sm:flex sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:space-y-0">
+        <nav aria-label="Navigasi utama">
+          <ul class="flex flex-col gap-1 sm:flex-row sm:flex-wrap">
+            <li><a href="index.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none">Beranda</a></li><li><a href="katalog.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none" aria-current="page">Katalog</a></li><li><a href="tentang.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none">Tentang</a></li><li><a href="kontak.html" class="block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-krim-100 aria-[current=page]:text-teks aria-[current=page]:hover:bg-krim-100 dark:hover:bg-gelap-800 motion-reduce:transition-none">Kontak</a></li>
+          </ul>
+        </nav>
+        <button id="tombol-tema" type="button" aria-pressed="false" class="rounded-lg border border-krim-200 px-3 py-2 text-sm transition-colors duration-200 hover:bg-roti-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:hover:bg-gelap-800 motion-reduce:transition-none">Mode gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten" class="flex-1">
+    <div class="mx-auto max-w-5xl px-4 pt-8 md:pt-12">
+      <h1 class="text-3xl font-bold md:text-4xl text-teks dark:text-krim-100">Katalog Produk</h1>
+      <p class="mt-2 text-redup dark:text-krim-200">Pilih roti, kue, dan cookies favoritmu. Klik &ldquo;Lihat Detail&rdquo; untuk informasi lengkap.</p>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Keterangan label">
+        <span class="font-semibold text-teks dark:text-krim-100">Keterangan label:</span>
+        <div class="flex flex-wrap gap-1.5"><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-aksen text-teks">Best Seller</span><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-roti-600 text-white dark:bg-krim-200 dark:text-teks">Baru</span><span class="inline-block rounded-full px-2.5 py-1 text-xs font-bold bg-bata text-white">Stok menipis</span></div>
+      </div>
+      <section aria-labelledby="judul-cari" class="mt-6 rounded-xl border border-krim-200 bg-white p-4 shadow-md dark:border-gelap-700 dark:bg-gelap-800">
+        <h2 id="judul-cari" class="sr-only">Cari, filter, dan urutkan produk</h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="md:col-span-2">
+            <label for="cari" class="block text-sm font-semibold text-teks dark:text-krim-100">Cari produk</label>
+            <input type="search" id="cari" autocomplete="off" placeholder="Contoh: matcha, croissant, cookies" class="mt-1 block w-full rounded-lg border border-garis bg-white px-4 py-2.5 text-base text-teks placeholder:text-redup focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-gelap-700 dark:bg-gelap-900 dark:text-krim-100 dark:focus-visible:outline-aksen">
+          </div>
+          <div>
+            <label for="urut" class="block text-sm font-semibold text-teks dark:text-krim-100">Urutkan</label>
+            <select id="urut" class="mt-1 block w-full rounded-lg border border-garis bg-white px-4 py-2.5 text-base text-teks placeholder:text-redup focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:border-gelap-700 dark:bg-gelap-900 dark:text-krim-100 dark:focus-visible:outline-aksen">
+              <option value="awal">Urutan awal</option>
+              <option value="murah">Harga terendah</option>
+              <option value="mahal">Harga tertinggi</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-4">
+          <p id="judul-kategori" class="text-sm font-semibold text-teks dark:text-krim-100">Kategori</p>
+          <div id="filter-kategori" role="group" aria-labelledby="judul-kategori" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+      </section>
+      <p id="jumlah-hasil" role="status" aria-live="polite" class="mt-6 font-semibold text-teks dark:text-krim-100">Memuat produk...</p>
+      <h2 class="sr-only">Daftar produk</h2>
+      <div id="daftar-produk" class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="pesan-kosong" hidden class="mt-4 rounded-xl border border-krim-200 bg-white p-8 text-center shadow-md dark:border-gelap-700 dark:bg-gelap-800">
+        <p class="text-lg font-semibold text-teks dark:text-krim-100">Produk tidak ditemukan</p>
+        <p class="mt-2 text-redup dark:text-krim-200">Coba kata kunci lain atau pilih kategori yang berbeda.</p>
+        <button type="button" id="reset-filter" class="mt-4 inline-block rounded-lg bg-roti-600 px-5 py-3 text-center font-semibold text-white shadow-md transition duration-200 hover:bg-roti-800 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:bg-krim-200 dark:text-teks dark:hover:bg-krim-100 dark:focus-visible:outline-aksen motion-reduce:transition-none">Reset pencarian</button>
+      </div>
+      <div id="pesan-error" hidden role="alert" class="mt-4 rounded-xl border-2 border-bata bg-white p-8 text-center shadow-md dark:bg-gelap-800">
+        <p class="text-lg font-semibold text-bata dark:text-krim-100">Produk gagal dimuat</p>
+        <p class="mt-2 text-redup dark:text-krim-200">Data produk diambil dengan fetch(), jadi website harus dibuka lewat server (misalnya Laragon: <code>http://localhost/...</code>), bukan langsung dari file.</p>
+        <button type="button" id="coba-lagi" class="mt-4 inline-block rounded-lg bg-roti-600 px-5 py-3 text-center font-semibold text-white shadow-md transition duration-200 hover:bg-roti-800 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:bg-krim-200 dark:text-teks dark:hover:bg-krim-100 dark:focus-visible:outline-aksen motion-reduce:transition-none">Coba lagi</button>
+      </div>
+      <noscript><p class="mt-6 text-redup dark:text-krim-200">Katalog membutuhkan JavaScript. Aktifkan JavaScript atau hubungi kami lewat halaman Kontak.</p></noscript>
+    </div>
+
+    <section aria-labelledby="cta-judul" class="mx-auto mt-16 max-w-5xl px-4">
+      <div class="rounded-2xl bg-aksen p-8 text-center shadow-lg md:p-12 dark:bg-gelap-800 dark:ring-1 dark:ring-aksen">
+        <h2 id="cta-judul" class="text-2xl font-bold text-teks md:text-3xl dark:text-krim-100">Tidak menemukan yang dicari?</h2>
+        <p class="mx-auto mt-3 max-w-xl text-teks dark:text-krim-200">Hubungi kami untuk pesanan khusus atau pertanyaan seputar produk.</p>
+        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a class="inline-block rounded-lg bg-roti-800 px-5 py-3 text-center font-semibold text-white shadow-md transition duration-200 hover:bg-teks hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-roti-600 dark:bg-krim-200 dark:text-teks dark:hover:bg-krim-100 dark:focus-visible:outline-aksen motion-reduce:transition-none" href="kontak.html">Hubungi Kami</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-16 bg-roti-800 text-krim-50 dark:bg-gelap-950">
+    <div class="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-bold tracking-[0.2em]">MOUNZEA SWEET</p>
+        <p class="mt-2 text-sm text-krim-100">Roti, kue, dan cookies manis yang dipanggang segar setiap pagi.</p>
+      </div>
+      <div>
+        <p class="font-semibold">Navigasi</p>
+        <ul class="mt-2 space-y-1 text-sm"><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="index.html">Beranda</a></li><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="katalog.html">Katalog</a></li><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="tentang.html">Tentang</a></li><li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="kontak.html">Kontak</a></li></ul>
+      </div>
+      <div>
+        <p class="font-semibold">Hubungi Kami</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          <li>Jl. Gatot Subroto, Ketapang, Kalimantan Barat</li>
+          <li>Buka setiap hari 08.00-20.00</li>
+          <li><a class="rounded transition-colors duration-200 hover:underline hover:text-aksen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="https://wa.me/6281234567890">WhatsApp 0812-3456-7890</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-roti-600 px-4 py-4 text-center text-sm text-krim-100">&copy; 2026 MOUNZEA SWEET. Dibuat untuk tugas DPW (Minggu 10). <a class="underline underline-offset-4 hover:text-aksen" href="admin/login.html">Login Admin</a></div>
+  </footer>
+</body>
+</html>
